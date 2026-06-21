@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oorakart | Premium Omnichannel Marketplace</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --gold-primary: #dfb96c;
+            --gold-dark: #b89347;
+            --dark-charcoal: #0b0f19;
+            --light-bg: #faf9f6; 
+            --glass-white: rgba(255, 255, 255, 0.9);
+            --card-shadow: 0 15px 35px rgba(11, 15, 25, 0.04);
+        }
+        
+        body { 
+            background-color: var(--light-bg); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            color: var(--dark-charcoal);
+        }
+
+        /* Side-by-Side Locked Horizontal Navbar System */
+        .navbar {
+            background: var(--glass-white) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(11, 15, 25, 0.05);
+            padding: 14px 0;
+        }
+        .navbar-brand { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem; 
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--dark-charcoal), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-actions-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-grow: 1;
+            max-width: 520px;
+            justify-content: flex-end;
+        }
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+        .search-bar {
+            background: rgba(11, 15, 25, 0.04);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 10px 16px 10px 42px;
+            width: 100%;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .search-bar:focus { 
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(11, 15, 25, 0.05); 
+            border-color: var(--gold-primary);
+            outline: none; 
+        }
+        .search-icon-inside {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8a8f9c;
+            pointer-events: none;
+        }
+
+        /* 3-Dots Sidebar Anchor Controller */
+        .menu-toggle-btn {
+            width: 44px;
+            height: 44px;
+            background-color: var(--dark-charcoal);
+            border: none;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .menu-toggle-btn:hover {
+            background: var(--gold-primary);
+            color: var(--dark-charcoal);
+        }
+
+        /* Hero Carousel Exhibition Area */
+        .hero-carousel img {
+            height: 500px;
+            object-fit: cover;
+            width: 100%;
+            filter: brightness(0.7);
+        }
+        .carousel-caption { 
+            bottom: 25%; 
+            text-align: left;
+            max-width: 650px;
+            left: 8%;
+        }
+        .carousel-caption h1 { 
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 700; 
+            line-height: 1.15;
+        }
+        
+        /* Universal Premium Image Category Grid Section */
+        .section-headline {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .category-grid-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 380px;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            border: none;
+        }
+        .category-grid-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .category-grid-card:hover img {
+            transform: scale(1.06);
+        }
+        .category-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(11, 15, 25, 0.85) 15%, rgba(11, 15, 25, 0.1) 70%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            z-index: 2;
+        }
+        .category-title {
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .category-action-text {
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Responsive Grid Spacing Fixes */
+        @media (max-width: 768px) {
+            .hero-carousel img { height: 350px; }
+            .carousel-caption h1 { font-size: 2.2rem; }
+            .category-grid-card { height: 280px; }
+            .category-title { font-size: 1.4rem; }
+        }
+
+        /* Dual Advertising Banner System */
+        .promo-banner {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            height: 240px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+        }
+        .promo-banner img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .promo-content {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 15, 25, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Corporate Identity Narrative (Amazon/Flipkart Style Elements) */
+        .about-oorakart-wrapper {
+            background-color: #ffffff;
+            border-radius: 24px;
+            border: 1px solid rgba(11, 15, 25, 0.04);
+            box-shadow: var(--card-shadow);
+        }
+        .pillar-card {
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--light-bg);
+            border: 1px solid rgba(11, 15, 25, 0.02);
+            height: 100%;
+        }
+        .pillar-icon {
+            font-size: 2rem;
+            color: var(--gold-dark);
+            margin-bottom: 16px;
+        }
+
+        .premium-footer {
+            background: #060911; 
+            color: #717784;
+            font-size: 0.92rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar-links a { 
+            display: block; padding: 16px 28px; color: #4b5262; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.03); font-weight: 500; transition: all 0.2s;
+        }
+        .sidebar-links a:hover { background: rgba(11, 15, 25, 0.02); color: var(--gold-dark); padding-left: 36px; }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Dynamic Navigation Layer Wrapper -->
+    <nav class="navbar navbar-expand-lg sticky-top z-3">
+        <div class="container d-flex align-items-center justify-content-between flex-nowrap px-3">
+            <a class="navbar-brand me-2" href="#">oorakart</a>
+            
+            <div class="nav-actions-wrapper">
+                <div class="search-container">
+                    <form role="search" onsubmit="event.preventDefault();">
+                        <input class="search-bar" type="search" placeholder="Search brands, departments, items...">
+                        <i class="fas fa-search search-icon-inside"></i>
+                    </form>
+                </div>
+
+                <!-- Action Button Positioned Directly Beside Search Input -->
+                <button class="menu-toggle-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Menu Drawer Drawer -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header border-bottom py-3">
+            <h5 class="offcanvas-title fw-bold" style="font-family: 'Playfair Display', serif;">All Departments</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body p-0 sidebar-links">
+            <a href="#men-sec" data-bs-dismiss="offcanvas"><i class="fas fa-mars me-3 text-center" style="width:20px;"></i> Men's Department</a>
+            <a href="#women-sec" data-bs-dismiss="offcanvas"><i class="fas fa-venus me-3 text-center" style="width:20px;"></i> Women's Department</a>
+            <a href="#kids-sec" data-bs-dismiss="offcanvas"><i class="fas fa-child me-3 text-center" style="width:20px;"></i> Kids' Zone</a>
+            <a href="#fragrance-sec" data-bs-dismiss="offcanvas"><i class="fas fa-spray-can me-3 text-center" style="width:20px;"></i> Haute Fragrances</a>
+            <a href="#books-sec" data-bs-dismiss="offcanvas"><i class="fas fa-book me-3 text-center" style="width:20px;"></i> Literary Vault (Books)</a>
+        </div>
+    </div>
+
+    <main class="flex-grow-1">
+        
+        <!-- Marketplace Exhibition Hero Slider -->
+        <div class="hero-carousel">
+            <div id="homeHeroSlider" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://img.magnific.com/premium-photo/sleek-modern-3d-black-friday-discount-banner-with-floating-text-area-dark-hightech-minimalist-backgroundperfect-ecommerceonline-shopping_924727-23876.jpg?semt=ais_hybrid&w=740&q=80" alt="The Ultimate Digital Flagship Experience">
+                        <div class="carousel-caption">
+                            <span class="badge bg-warning text-dark mb-3 fw-bold px-3 py-2 text-uppercase tracking-wider" style="font-size:0.75rem;">Global Luxury Trade</span>
+                            <h1>The Complete <br>Ecosystem of Desire</h1>
+                            <p class="text-white-50 d-none d-sm-block">From rare high-end extraits to literary masterworks. Discover curated portfolios engineered for premium lifestyles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unified Visual Entry Grid Architecture Segment -->
+        <div class="container py-5">
+            <h2 class="section-headline">Explore Sectors</h2>
+            
+            <div class="row g-4">
+                <!-- Category Column: Men -->
+                <div class="col-6 col-lg-4" id="men-sec">
+                    <div class="category-grid-card">
+                        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcS3OHW7bL3ktPwAsREFmH3PRwvabKPdgBa2E7UWL09Gg2DGXUzJ596WR4IWv5Epyw_yassfXrUnmrzrz5Q" alt="Men Apparel Editorial Portfolio">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Men</h3>
+                            <span class="category-action-text">Enter Section <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Column: Women -->
+                <div class="col-6 col-lg-4" id="women-sec">
+                    <div class="category-grid-card">
+                        <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRft9-qkMHQQyBA6LANgkXcQXie0wchaBxNBYNZY7WM2_mO26_W_Xv6LDKGodtaDBvKRTQYA79GG2jwemk" alt="Women Minimalist Collection Gateway">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Women</h3>
+                            <span class="category-action-text">Enter Section <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Column: Kids -->
+                <div class="col-6 col-lg-4" id="kids-sec">
+                    <div class="category-grid-card">
+                        <img src="https://cdn.shopify.com/s/files/1/0266/1492/3336/files/02-fashion-hacks-for-parents.jpg?v=1690469398" alt="Clean Kids Premium Outfits Profile">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Kids</h3>
+                            <span class="category-action-text">Enter Section <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Column: Fragrance -->
+                <div class="col-6 col-lg-6">
+                    <div class="category-grid-card" style="height: 320px;" id="fragrance-sec">
+                        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRWBGKuJOEniU0l-mH0eWbEu-KbV2jbJG-WG0kSdVrYd5ma_t_saDtKhkqCOVZ3gJDqCSjLKaKwitDM0Ds" alt="Artisan Crystal Perfumer Layout">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Fragrance</h3>
+                            <span class="category-action-text">Enter Section <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Column: Books -->
+                <div class="col-12 col-lg-6">
+                    <div class="category-grid-card" style="height: 320px;" id="books-sec">
+                        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcR5UntcACh7K-FeUzjP8WlNyAs7BghENlA88pVZ5yf9GIIslN0Zp1PYjzyZPS_hSvao_EcMHjo_uAYVyaU" alt="Luxury Minimalist Art Books Stack">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Books &amp; Literature</h3>
+                            <span class="category-action-text">Enter Section <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Twin Promotional Dynamic Banner Split Layout Section -->
+        <div class="container pb-5">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="promo-banner">
+                        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRUbo1wxMLgPKWIi4zJquX26HZBZz8OkXx4zCJ2EJrl4MeuVGOX69G7BDcAITBiYXAHHw3Bi0b1Sgta-PQ" alt="Exclusive Vault Drops Promotion Showcase">
+                        <div class="promo-content">
+                            <h4 class="text-white fw-bold mb-1" style="font-family: 'Playfair Display', serif; font-size:1.6rem;">The Collector's Vault</h4>
+                            <p class="text-white-50 small mb-3">Early-stage entry passes for exclusive product drops across India.</p>
+                            <a href="#" class="text-white small fw-bold text-uppercase tracking-wider text-decoration-none">Learn Protocols <i class="fas fa-chevron-right ms-1 text-warning"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="promo-banner">
+                        <img src="https://img.magnific.com/premium-photo/sleek-modern-3d-black-friday-discount-banner-with-floating-text-area-dark-hightech-minimalist-backgroundperfect-ecommerceonline-shopping_924727-23876.jpg?semt=ais_hybrid&w=740&q=80" alt="Verified Fleet Shipping Channel Banner">
+                        <div class="promo-content">
+                            <h4 class="text-white fw-bold mb-1" style="font-family: 'Playfair Display', serif; font-size:1.6rem;">Priority Fleet Node Routing</h4>
+                            <p class="text-white-50 small mb-3">Guaranteed courier dispatch channels for metropolitan zones.</p>
+                            <a href="#" class="text-white small fw-bold text-uppercase tracking-wider text-decoration-none">View Fleet Regions <i class="fas fa-chevron-right ms-1 text-warning"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium About Oorakart Narrative (Amazon / Flipkart Enterprise Alignment) -->
+        <div class="container pb-5">
+            <div class="about-oorakart-wrapper p-4 p-md-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-5">
+                        <span class="text-uppercase tracking-wider small fw-bold text-muted mb-2 d-block">Corporate Matrix Profile</span>
+                        <h2 class="fw-bold mb-3 text-dark" style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">The Oorakart <br>E-Commerce Vision</h2>
+                        <p class="text-muted small lh-lg mb-0">Much like global distribution infrastructures that harmonize diverse retail verticals under a unified consumer portal, oorakart bridges luxury curation with scaled operations. We orchestrate specialized distribution lanes to route products directly from origin validation nodes to your doorstep.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="pillar-card">
+                                    <i class="fas fa-boxes-packing pillar-icon"></i>
+                                    <h5 class="fw-bold text-dark small text-uppercase tracking-wide">Multi-Category Scale</h5>
+                                    <p class="text-muted small mb-0 font-size-xs">Integrated systems linking international couture houses with fine publishing and master distillation labs.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="pillar-card">
+                                    <i class="fas fa-truck-fast pillar-icon"></i>
+                                    <h5 class="fw-bold text-dark small text-uppercase tracking-wide">Express Node Fleet</h5>
+                                    <p class="text-muted small mb-0 font-size-xs">Advanced operational dispatch frameworks assuring real-time safe handling and rapid transit pathways.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="pillar-card">
+                                    <i class="fas fa-shield-halved pillar-icon"></i>
+                                    <h5 class="fw-bold text-dark small text-uppercase tracking-wide">Authenticity Verification</h5>
+                                    <p class="text-muted small mb-0 font-size-xs">Strict item-level ledger tracing mechanisms ensuring zero counterfeit infiltration in any storage center.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="pillar-card">
+                                    <i class="fas fa-headset pillar-icon"></i>
+                                    <h5 class="fw-bold text-dark small text-uppercase tracking-wide">24/7 Concierge Support</h5>
+                                    <p class="text-muted small mb-0 font-size-xs">Direct communications infrastructure connecting account owners to dedicated support staff.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Base Architecture Footer -->
+    <footer class="premium-footer pt-5 pb-4 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <span class="text-white fw-bold h3" style="font-family: 'Playfair Display', serif;">oorakart</span>
+                    <p class="mt-3 pe-md-4">The ultimate digital destination for elite multi-department commerce. Secure verified merchant processing pathways with express verification routing across India.</p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="text-white fw-bold mb-3 small tracking-wider text-uppercase">Boutique Ecosystem Matrix</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><a href="#men-sec" class="text-reset text-decoration-none">Men's Portfolio</a></li>
+                        <li class="mb-2"><a href="#women-sec" class="text-reset text-decoration-none">Women's Portfolio</a></li>
+                        <li class="mb-2"><a href="#kids-sec" class="text-reset text-decoration-none">Kids' Zone Core</a></li>
+                        <li class="mb-2"><a href="#fragrance-sec" class="text-reset text-decoration-none">Fragrances Registry</a></li>
+                        <li class="mb-2"><a href="#books-sec" class="text-reset text-decoration-none">Literature Vault</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="text-white fw-bold mb-3 small tracking-wider text-uppercase">Operational Contact</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-warning"></i> Kochi, Kerala, India</li>
+                        <li class="mb-2"><i class="fas fa-phone-alt me-2 text-warning"></i> +91 9249037974</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2 text-warning"></i> support@oorakart.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-10 mt-4 mb-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small">
+                <p class="mb-0">&copy; 2026 <span class="text-white fw-semibold">oorakart.</span> All retail framework operations secured.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Javascript Core Bundle Dependencies Include -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
